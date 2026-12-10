@@ -87,6 +87,7 @@ import { getGovernmentPortalApiRoutes } from './government-portal-api/routes'
 import { Event } from './events/utils/types'
 import { syncReferenceData } from './data-seeding/reference-data/reference-data'
 import { causeOfDeathSearchHandler } from './data-seeding/reference-data/handler'
+import { systemReadyHandler } from './api/integration/handler'
 import {
   telemetryHandler,
   telemetrySchema,
@@ -635,14 +636,11 @@ export async function createServer() {
   server.route({
     method: 'GET',
     path: '/trigger/system/ready',
-    handler: (_request, h) => {
-      // Not implemented by default
-      // You can use this endpoint to for instance set up integration clients
-      return h.response().code(501)
-    },
+    handler: systemReadyHandler,
     options: {
-      tags: ['api', 'triggers'],
-      description: 'System ready endpoint'
+      tags: ['api', 'integration'],
+      description:
+        'Called by events on startup. Registers integrations in the events service using the provided bootstrap token.'
     }
   })
 

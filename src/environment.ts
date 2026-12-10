@@ -8,7 +8,16 @@
  *
  * Copyright (C) The OpenCRVS Authors located at https://github.com/opencrvs/opencrvs-core/blob/master/AUTHORS.
  */
-import { bool, cleanEnv, port, str, url } from 'envalid'
+import { bool, cleanEnv, makeValidator, port, str, url } from 'envalid'
+import { z } from 'zod'
+
+/**
+ * A UUID, or empty to leave the value unset. Events needs a UUID as a client
+ * ID, so a wrong value fails here at startup and not later at registration.
+ */
+const uuidOrEmpty = makeValidator<string>((value) =>
+  value === '' ? value : z.uuid().parse(value)
+)
 
 export const env = cleanEnv(process.env, {
   DOMAIN: str({ devDefault: '*' }),
@@ -19,6 +28,7 @@ export const env = cleanEnv(process.env, {
   COUNTRY_CONFIG_PORT: port({ default: 3040 }),
   AUTH_URL: url({ devDefault: 'http://localhost:4040' }),
   COUNTRY_CONFIG_URL: url({ devDefault: 'http://localhost:3040' }),
+  EVENTS_URL: url({ devDefault: 'http://localhost:5555/' }),
   ESIGNET_REDIRECT_URL: url({ devDefault: 'http://localhost:20260/authorize' }),
   OPENID_PROVIDER_CLIENT_ID: str({ devDefault: 'mock-client_id' }),
   OPENID_PROVIDER_CLAIMS: str({
@@ -37,6 +47,16 @@ export const env = cleanEnv(process.env, {
     default: 'http://mosip-api:2024',
     devDefault: 'http://localhost:2024',
     desc: 'URL for MOSIP interoperability API'
+  }),
+  MOSIP_INTEGRATION_CLIENT_ID: uuidOrEmpty({
+    default: '',
+    devDefault: '23953953-51aa-42ca-b443-2426a7d21c61',
+    desc: "OpenCRVS system client ID to seed for the MOSIP integration on startup. Must be a UUID and match the mosip-api's OPENCRVS_CLIENT_ID. Leave empty to have events generate credentials instead (NSA reveals them via the Integrations page)."
+  }),
+  MOSIP_INTEGRATION_CLIENT_SECRET: str({
+    default: '',
+    devDefault: '7ce63d9f-5014-4f68-a0e3-8f681d23d508',
+    desc: "OpenCRVS system client secret to seed for the MOSIP integration on startup. Must match the mosip-api's OPENCRVS_CLIENT_SECRET. Leave empty to have events generate the secret instead."
   }),
   FORWARD_ACTIONS_TO: str({
     default: '',
