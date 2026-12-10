@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.1.4
+
+Upgraded to OpenCRVS v2.1.4 with `yarn opencrvs upgrade` from `@opencrvs/toolkit@2.1.4`. Deploy with core `v2.1.4` from the `release/2.1.x` branch of `opencrvs-farajaland-infrastructure` (run "Deploy Dependencies" before "Deploy OpenCRVS").
+
+### Breaking changes
+
+- User notification endpoints moved from `/triggers/user/*` to `/trigger/user/*`, and `/triggers/system/ready` to `/trigger/system/ready`.
+- Sentry is removed. Delete the `SENTRY_DSN` secret from the environment.
+- Metabase, Postgres, Elasticsearch and deploy scripts moved from `infrastructure/` to `assets/`, and the assets image is now built from `assets/`.
+- Node.js is now 22.23.4.
+
+### New features
+
+- Account recovery by link: new password-reset and username-reminder link notifications (email and SMS). `LOGIN_URL` must be correct in each environment.
+- Birth correction approval and rejection are now explicit actions, with the same conditions as requesting a correction.
+- Optional daily usage telemetry. It is disabled by default; enable it with `TELEMETRY_ENABLED`, `COUNTRY_CODE` and `ORGANISATION`.
+- New translation keys for features added in core 2.1.
+- Metabase dashboards updated to the 2.1 versions.
+- Local development uses the new Tilt setup under `tilt/`.
+
 ## 2.0.0
 
 ### Breaking changes

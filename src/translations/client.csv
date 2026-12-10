@@ -2363,3 +2363,52 @@ event.birth.custom.action.issue-vc.field.qr-code.configuration.text,Explanation 
 event.birth.custom.action.issue-vc.field.qr-code.configuration.alt,Alt text for VC QR image,QR Code,Code QR
 event.birth.custom.action.issue-vc.field.accepted-vc-offer.label,Checkbox label to confirm citizen acceptance of VC offer,I confirm the verifiable credential has been accepted.,Je confirme que l'attestation vérifiable a été acceptée.
 event.birth.custom.action.issue-vc.field.accepted-vc-offer.error,Validation message for citizen acceptance checkbox,Please confirm that the citizen has accepted the verifiable credential offer,Veuillez confirmer que le citoyen a accepté l’offre d’attestation vérifiable
+action.assign.label,,Assign,Attribuer
+action.unassign.label,,Unassign,Retirer l'attribution
+buttons.backToLogin,Button label to navigate back to the login page,Back to login,Retour à la connexion
+buttons.clear,Label for the button clearing all fields on the form page,Clear,Effacer
+buttons.goToReview,Go to review button text,Go to review,Aller à la révision
+buttons.unarchive,Unarchive button text,Unarchive,Désarchiver
+clearForm.desc.clearFormConfirm,Description for clear form confirmation modal,All fields on this page will be cleared. Are you sure you want to continue?,Tous les champs de cette page seront effacés. Voulez-vous vraiment continuer ?
+clearForm.title.clearFormConfirm,Title for clear form confirmation modal,Clear form?,Effacer le formulaire ?
+configuration.timeOnlyFormat,"Time format for the time line of the ""When"" column",hh.mm a,hh.mm a
+duplicates.content.notDuplicateContentConfirmationDescription,Not a duplicate content confirmation description message,"By clicking 'Confirm', the event will be marked as not a duplicate.","En cliquant sur 'Confirmer', l'événement sera marqué comme n'étant pas un doublon."
+duplicates.reviewUnavailable.description,Body of the banner shown when the user cannot access every record matched as a potential duplicate,"It is flagged against a record registered outside your jurisdiction, which you are not permitted to view. The review must be completed by someone with access to both records.","Il est signalé par rapport à un enregistrement enregistré en dehors de votre juridiction, que vous n'êtes pas autorisé à consulter. L'examen doit être effectué par une personne ayant accès aux deux enregistrements."
+duplicates.reviewUnavailable.title,Title of the banner shown when the user cannot access every record matched as a potential duplicate,You cannot review this record for duplicates,Vous ne pouvez pas examiner cet enregistrement pour les doublons
+error.officeInactive,Title shown when a user's assigned office is inactive,Your assigned office has been made inactive,Votre bureau assigné a été désactivé
+error.officeInactiveDescription,Description shown when a user's assigned office is inactive,Please contact your administrator to be reassigned,Veuillez contacter votre administrateur pour être réaffecté.
+event.birth.action.unarchive.label,Label for unarchive record button in dropdown menu,Unarchive,Désarchiver
+event.declaration.potentialDuplicateDetected,Notification for potential duplicate declaration. Shown when a potential duplicate is detected after declaring an event.,{trackingId} is a potential duplicate. Record is ready for review.,{trackingId} est un doublon potentiel. L’enregistrement est prêt pour révision.
+event.edit.cancelEdits,"Label for ""Cancel edits"" in edit action menu",Cancel edits,
+event.summary.redacted,Accessible name for a value the user is not permitted to see,Hidden,Masqué
+events.history.awaitingConfirmationBanner,Banner shown in the action detail dialog when the action is still awaiting external validation,"This action has been initiated, but is still awaiting validation from an external system.","Cette action a été initiée, mais est toujours en attente de validation par un système externe."
+events.history.status.accepted,Status badge shown on an action that has been confirmed,Accepted,Accepté
+events.history.status.awaitingConfirmation,Placeholder label in the audit dropdown for an action that has not been accepted or rejected yet,Awaiting confirmation,En attente de confirmation
+events.history.status.rejected,Status badge shown on an action that was rejected,Rejected,Rejeté
+events.history.status.requested,Label for the requested action shown in the expanded audit dropdown,Requested,Demandé
+events.history.systemUpdatedFields.title,Heading for declaration fields an external system populated when it confirmed the action,Updated by the system,Mis à jour par le système
+events.history.toggleConfirmationDetails,Accessible label for the toggle that expands a row to show who accepted or rejected the action and when,Show validation details,Afficher les détails de validation
+events.history.when,Header for the column showing when an action happened,When,Quand
+form.field.label.imageLoadFailed,shown when a supporting document image fails to load,Failed to load document,Échec du chargement du document
+form.field.label.removeDraftsWarningBody,Body for the confirmation dialog when a change removes a user in-progress drafts,Changing this user's role or office will remove their in-progress drafts. Do you want to continue?,Changer le rôle ou le bureau de cet utilisateur supprimera ses brouillons en cours. Voulez-vous continuer ?
+form.field.label.removeDraftsWarningTitle,Title for the confirmation dialog when a change removes a user in-progress drafts,Change role or office?,Changer de rôle ou de bureau ?
+integrations.clientSecretHiddenNote,Note shown in place of the client secret in the reveal keys dialog,"The client secret is only shown once, when created. To refresh it, select ""Refresh secret"" from the client's action menu.","Le secret client n'est affiché qu'une seule fois, lors de sa création. Pour le renouveler, sélectionnez « Actualiser le secret » dans le menu d'actions du client."
+integrations.refreshSecret,Label for the refresh secret action menu item and confirmation button,Refresh secret,Actualiser le secret
+integrations.refreshSecretSuccessText,Message shown alongside the newly generated client secret after a refresh,Copy the new client secret now. For security it won't be shown again. The integration will stop working until this secret is configured in the integrating client.,"Copiez le nouveau secret client maintenant. Pour des raisons de sécurité, il ne sera plus affiché. L'intégration cessera de fonctionner jusqu'à ce que ce secret soit configuré dans le client intégré."
+integrations.refreshSecretText,Prompt shown before refreshing an integration client secret,This will generate a new client secret and immediately invalidate the current one. Are you sure you want to continue?,Cela générera un nouveau secret client et invalidera immédiatement l'actuel. Êtes-vous sûr de vouloir continuer ?
+integrations.refreshSecretWarning,Warning alert shown in the refresh client secret confirmation dialog,The integration will stop working until the new secret is configured in the integrating client.,L'intégration cessera de fonctionner jusqu'à ce que le nouveau secret soit configuré dans le client intégré.
+integrations.type.api,Label for integration clients registered by the country configuration without a legacy system type,API integration,Intégration API
+register.selectVitalEvent.goToReviewButton,,Go to review,Aller à la révision
+reloadmodal.button.loginAgain,Label of log in again button after version update,Log in again,Se reconnecter
+settings.changeAvatar.avatarProcessingError,Avatar processing error message,There was an error processing the image. Please try again.,Une erreur s'est produite lors du traitement de l'image. Veuillez réessayer.
+system.user.emailAddressUnchangedError,Email address unchanged error message,This is already your email address. Please enter a different email address,Ceci est déjà votre adresse e-mail. Veuillez saisir une autre adresse e-mail
+system.user.mobileNumberUnchangedError,Mobile number unchanged error message,This is already your phone number. Please enter a different phone number,Ceci est déjà votre numéro de téléphone. Veuillez saisir un autre numéro de téléphone
+user.profile.auditList.activateIntegration,Description for activate integration audit action,Activated integration,Intégration activée
+user.profile.auditList.createIntegration,Description for create integration audit action,Created integration,Intégration créée
+user.profile.auditList.deactivateIntegration,Description for deactivate integration audit action,Deactivated integration,Intégration désactivée
+user.profile.auditList.deleteIntegration,Description for delete integration audit action,Deleted integration,Intégration supprimée
+user.profile.auditList.refreshSecret,Description for refresh integration client secret audit action,Refreshed client secret,Secret client actualisé
+v2.event.record.offline.description,Message shown on the Record page when the user is offline and the record has not been cached locally,This record has not been downloaded yet so it cannot be opened offline. Please reconnect to the internet to view it.,Cet enregistrement n’a pas encore été téléchargé et ne peut donc pas être ouvert hors ligne. Veuillez vous reconnecter à Internet pour le consulter.
+v2.event.record.offline.title,Title shown on the Record page when the user is offline,No connection,Pas de connexion
+v2.suspense.offline.description,Message shown when a screen cannot load because the user is offline and the data has not been cached locally,"This content has not been downloaded yet, so it cannot be shown offline. It will load automatically once you are back online.",Ce contenu n’a pas encore été téléchargé et ne peut donc pas être affiché hors ligne. Il se chargera automatiquement une fois que vous serez de nouveau en ligne.
+v2.suspense.offline.title,Title shown on a loading screen when the user is offline,No connection,Pas de connexion

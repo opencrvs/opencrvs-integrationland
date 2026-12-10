@@ -19,7 +19,6 @@ export const env = cleanEnv(process.env, {
   COUNTRY_CONFIG_PORT: port({ default: 3040 }),
   AUTH_URL: url({ devDefault: 'http://localhost:4040' }),
   COUNTRY_CONFIG_URL: url({ devDefault: 'http://localhost:3040' }),
-  SENTRY_DSN: str({ default: undefined }),
   ESIGNET_REDIRECT_URL: url({ devDefault: 'http://localhost:20260/authorize' }),
   OPENID_PROVIDER_CLIENT_ID: str({ devDefault: 'mock-client_id' }),
   OPENID_PROVIDER_CLAIMS: str({
@@ -32,7 +31,7 @@ export const env = cleanEnv(process.env, {
     default: undefined,
     devDefault:
       'postgres://events_analytics:analytics_password@localhost:5432/events',
-    desc: 'The database URL for reads and writes to `analytics.events`. See `/infrastructure/postgres/setup-analytics.sh` for how the default database is set up for your country.'
+    desc: 'The database URL for reads and writes to `analytics.events`. See `/assets/postgres/setup-analytics.sh` for how the default database is set up for your country.'
   }),
   MOSIP_INTEROP_URL: url({
     default: 'http://mosip-api:2024',
@@ -67,6 +66,22 @@ export const env = cleanEnv(process.env, {
   REFERENCE_DATA_DATABASE_URL: url({
     devDefault:
       'postgres://events_reference_data:reference_data_password@localhost:5432/events',
-    desc: 'The database URL for reads and writes to `reference_data.icd10`. See `/infrastructure/postgres/setup-reference-data.sh` for how the default database is set up for your country.'
+    desc: 'The database URL for reads and writes to `reference_data.icd10`. See `/assets/postgres/setup-reference-data.sh` for how the default database is set up for your country.'
+  }),
+  TELEMETRY_ENABLED: bool({
+    default: false,
+    desc: 'When true, usage telemetry received from the events service is forwarded to the OpenCRVS status service.'
+  }),
+  COUNTRY_CODE: str({
+    default: 'FAR',
+    desc: 'ISO-style country code of this instance, reported with telemetry.'
+  }),
+  ORGANISATION: str({
+    default: '',
+    desc: 'Organisation running this instance, reported with telemetry. Empty by default.'
+  }),
+  ENVIRONMENT_NAME: str({
+    default: 'development',
+    desc: 'Environment name (e.g. "production", "staging") reported as the telemetry environment.'
   })
 })
