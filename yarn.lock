@@ -1872,12 +1872,12 @@
   dependencies:
     "@octokit/openapi-types" "^18.0.0"
 
-"@opencrvs/mosip@2.0.0-rc.6":
-  version "2.0.0-rc.6"
-  resolved "https://registry.yarnpkg.com/@opencrvs/mosip/-/mosip-2.0.0-rc.6.tgz#b70f40d684221bca1f0fbca4fff50802b39d90e4"
-  integrity sha512-lS9FnczllLYPcui3LusynEqOUwR8BUXS2wajzUTlSes5sNhh05fob75ozvWtFtdd7RoIUCGywBaHHGs1AMzS/Q==
+"@opencrvs/mosip@2.1.4":
+  version "2.1.4"
+  resolved "https://registry.yarnpkg.com/@opencrvs/mosip/-/mosip-2.1.4.tgz#bf2e74e4885841a93f980577e6e65010b62925e8"
+  integrity sha512-qcogSIkngA61NI9g6wLfWZu/vFMAbBmIyFIK+TpLluDnyc877+f54hez3aZtla5rsEk+eXiZ5XDIVI2dw1Uuqw==
   dependencies:
-    zod "^4.1.12"
+    zod "^4.4.3"
 
 "@opencrvs/toolkit@2.1.4":
   version "2.1.4"
@@ -8354,7 +8354,7 @@ zod-openapi@^5.4.6:
   resolved "https://registry.yarnpkg.com/zod-openapi/-/zod-openapi-5.4.6.tgz#000bedda0843c2ff1af3d7236e8d52d831115de4"
   integrity sha512-P2jsOOBAq/6hCwUsMCjUATZ8szkMsV5VAwZENfyxp2Hc/XPJQpVwAgevWZc65xZauCwWB9LAn7zYeiCJFAEL+A==
 
-zod@^4.1.12, zod@^4.2.1:
+zod@^4.2.1:
   version "4.3.6"
   resolved "https://registry.yarnpkg.com/zod/-/zod-4.3.6.tgz#89c56e0aa7d2b05107d894412227087885ab112a"
   integrity sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==
