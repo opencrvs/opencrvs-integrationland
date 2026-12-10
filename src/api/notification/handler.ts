@@ -320,6 +320,21 @@ function convertPayloadToVariable({
       }
     case TriggerEvent.ALL_USER_NOTIFICATION:
       return { subject: payload.subject, body: payload.body }
+    case TriggerEvent.PASSWORD_RESET_LINK:
+    case TriggerEvent.USERNAME_REMINDER_LINK: {
+      const recoveryURL = new URL(
+        'recover',
+        LOGIN_URL.endsWith('/') ? LOGIN_URL : `${LOGIN_URL}/`
+      )
+      recoveryURL.searchParams.set('token', payload.token)
+
+      return {
+        firstname,
+        applicationName: applicationConfig.APPLICATION_NAME,
+        countryLogo: COUNTRY_LOGO_URL,
+        recoveryURL: recoveryURL.toString()
+      }
+    }
     default:
       throw new Error(`Unknown event: ${event}`)
   }

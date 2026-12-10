@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.1.4
+
+Upgraded to OpenCRVS v2.1.4 with `yarn opencrvs upgrade` from `@opencrvs/toolkit@2.1.4`. Deploy with core `v2.1.4` from the `release/2.1.x` branch of `opencrvs-farajaland-infrastructure` (run "Deploy Dependencies" before "Deploy OpenCRVS").
+
+### Breaking changes
+
+- User notification endpoints moved from `/triggers/user/*` to `/trigger/user/*`, and `/triggers/system/ready` to `/trigger/system/ready`.
+- Sentry is removed. Delete the `SENTRY_DSN` secret from the environment.
+- Metabase, Postgres, Elasticsearch and deploy scripts moved from `infrastructure/` to `assets/`, and the assets image is now built from `assets/`.
+- Node.js is now 22.23.4.
+- All `/trigger/user/*` endpoints now require authentication. Before, anyone who could reach the country config could send 2FA codes and password-reset messages to any recipient. Core 2.0.1 and later sends a token on each of these requests.
+- `@opencrvs/mosip` is now 2.1.4. The country config sends `eventId` to mosip-api when it forwards a registration. mosip-api must run v2.1.4 with its own OpenCRVS system client (opencrvs/opencrvs-farajaland-infrastructure#26).
+- The country config registers this system client. When events starts, it calls `GET /trigger/system/ready`, and the country config registers the `MOSIP` integration with the `record.action.accept`, `record.action.reject` and `record.read` scopes. The integration gets the client ID and secret from `MOSIP_INTEGRATION_CLIENT_ID` and `MOSIP_INTEGRATION_CLIENT_SECRET`. Give mosip-api the same values in `OPENCRVS_CLIENT_ID` and `OPENCRVS_CLIENT_SECRET`. The Integrations page cannot create a client with these scopes.
+- The death form no longer has the "Deceased's usual place of residence" option for place of death, and `eventDetails.deathLocationId` no longer falls back to the deceased's address. A user could use that option to set a place of event outside their jurisdiction, and a death abroad was filed under the deceased's home district. Old records keep their value, and advanced search still finds them.
+
+### New features
+
+- Account recovery by link: new password-reset and username-reminder link notifications (email and SMS). `LOGIN_URL` must be correct in each environment.
+- Birth correction approval and rejection are now explicit actions, with the same conditions as requesting a correction.
+- Optional daily usage telemetry. It is disabled by default; enable it with `TELEMETRY_ENABLED`, `COUNTRY_CODE` and `ORGANISATION`.
+- New translation keys for features added in core 2.1.
+- Metabase dashboards updated to the 2.1 versions.
+- Local development uses the new Tilt setup under `tilt/`.
+
 ## 2.0.0
 
 ### Breaking changes
