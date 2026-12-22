@@ -48,7 +48,8 @@ jobs:
           command: npx playwright install --with-deps
 
       - name: Run Nightly E2E Tests
-        run: npx playwright test --grep @nightly
+        # The child NID test waits up to 10 minutes per attempt
+        run: npx playwright test --grep @nightly --retries=1
         env:
           DOMAIN: 'farajaland-integration.opencrvs.dev'
 
