@@ -3,6 +3,7 @@ import { createClient } from '@opencrvs/toolkit/api'
 import {
   continueForm,
   drawSignature,
+  getRandomDate,
   goToSection,
   login,
   selectDeclarationAction
@@ -54,9 +55,11 @@ async function fillChildDetails(page: Page) {
   await page.locator('#child____gender').click()
   await page.getByText('Female', { exact: true }).click()
 
-  await page.getByPlaceholder('dd').fill('10')
-  await page.getByPlaceholder('mm').fill('10')
-  await page.getByPlaceholder('yyyy').fill('2025')
+  // A birth older than 365 days requires a reason for delayed registration
+  const { dd, mm, yyyy } = getRandomDate(0, 200)
+  await page.getByPlaceholder('dd').fill(dd)
+  await page.getByPlaceholder('mm').fill(mm)
+  await page.getByPlaceholder('yyyy').fill(yyyy)
 
   await page.locator('#child____placeOfBirth').click()
   await page.getByText('Health Institution', { exact: true }).click()
