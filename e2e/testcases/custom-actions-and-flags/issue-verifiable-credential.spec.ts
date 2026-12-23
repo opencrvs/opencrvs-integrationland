@@ -18,7 +18,16 @@ import {
   selectRequesterType
 } from '../print-certificate/birth/helpers'
 
-test.describe.serial('Issue verifiable credential', () => {
+/*
+ * A record whose mother has a verified NID is sent to MOSIP and stays
+ * unregistered until MOSIP answers. This test does not need MOSIP.
+ */
+const MOTHER_WITHOUT_NID = {
+  'mother.idType': 'NONE',
+  'mother.nid': undefined
+}
+
+test.describe.serial('Issue verifiable credential @nightly', () => {
   let page: Page
   let motherInformantDeclaration: Declaration
   let motherInformantChildName: string
@@ -36,13 +45,17 @@ test.describe.serial('Issue verifiable credential', () => {
   test.beforeAll(async ({ browser }) => {
     const token = await getToken(CREDENTIALS.REGISTRAR)
 
-    const motherInformantRes = await createDeclaration(token)
+    const motherInformantRes = await createDeclaration(
+      token,
+      await getDeclaration({ token, partialDeclaration: MOTHER_WITHOUT_NID })
+    )
     motherInformantDeclaration = motherInformantRes.declaration
     motherInformantChildName = formatV2ChildName(motherInformantDeclaration)
 
     const nonParentInformantDec = await getDeclaration({
       token,
-      informantRelation: 'BROTHER'
+      informantRelation: 'BROTHER',
+      partialDeclaration: MOTHER_WITHOUT_NID
     })
 
     const nonParentInformantRes = await createDeclaration(
