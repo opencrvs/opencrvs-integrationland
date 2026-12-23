@@ -47,7 +47,13 @@ test.describe.serial('3. Death declaration case - 3', () => {
       causeOfDeathEstablished: true,
       sourceCauseDeath: 'Verbal autopsy',
       description: 'Hanging from ceiling',
-      placeOfDeath: "Deceased's usual place of residence"
+      placeOfDeath: 'Other',
+      deathLocationOther: {
+        country: 'Farajaland',
+        province: 'Central',
+        district: 'Ibombo',
+        village: 'Klow'
+      }
     },
     informant: {
       relation: 'Daughter',
@@ -486,6 +492,12 @@ test.describe.serial('3. Death declaration case - 3', () => {
         page,
         'eventDetails.placeOfDeath',
         declaration.eventDetails.placeOfDeath
+      )
+
+      await expectRowValueWithChangeButton(
+        page,
+        'eventDetails.deathLocationOther',
+        `${declaration.eventDetails.deathLocationOther.country}${declaration.eventDetails.deathLocationOther.province}${declaration.eventDetails.deathLocationOther.district}${declaration.eventDetails.deathLocationOther.village}`
       )
 
       /*

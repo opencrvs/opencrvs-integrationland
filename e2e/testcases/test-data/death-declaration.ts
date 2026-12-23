@@ -17,7 +17,7 @@ import { getSignatureFile, uploadFile } from './utils'
 import { omitBy } from 'lodash'
 
 async function getPlaceOfDeath(
-  type: 'DECEASED_USUAL_RESIDENCE' | 'HEALTH_FACILITY',
+  type: 'OTHER' | 'HEALTH_FACILITY',
   token: string
 ) {
   if (type === 'HEALTH_FACILITY') {
@@ -30,17 +30,19 @@ async function getPlaceOfDeath(
     }
   }
 
-  if (type === 'DECEASED_USUAL_RESIDENCE') {
+  if (type === 'OTHER') {
     const administrativeAreas = await getAdministrativeAreas(token)
 
     const village = getIdByName(administrativeAreas, 'Klow')
+    const address = {
+      country: 'FAR',
+      addressType: AddressType.DOMESTIC,
+      administrativeArea: village
+    }
 
     return {
-      'deceased.address': {
-        country: 'FAR',
-        addressType: AddressType.DOMESTIC,
-        administrativeArea: village
-      },
+      'deceased.address': address,
+      'eventDetails.deathLocationOther': address,
       'eventDetails.deathLocationId': village
     }
   }
@@ -50,13 +52,13 @@ async function getPlaceOfDeath(
 
 async function getDeclaration({
   partialDeclaration = {},
-  placeOfDeathType: placeOfDeathType = 'DECEASED_USUAL_RESIDENCE',
+  placeOfDeathType: placeOfDeathType = 'OTHER',
   token
 }: {
   partialDeclaration?:
     | ((_: Record<string, any>) => Record<string, any>)
     | Record<string, any>
-  placeOfDeathType?: 'DECEASED_USUAL_RESIDENCE' | 'HEALTH_FACILITY'
+  placeOfDeathType?: 'OTHER' | 'HEALTH_FACILITY'
   token: string
 }) {
   const mockDeclaration = {
@@ -119,7 +121,7 @@ export async function createDeclaration(
   token: string,
   dec?: ((_: ActionUpdate) => Partial<ActionUpdate>) | Partial<ActionUpdate>,
   action: ActionType = ActionType.REGISTER,
-  placeOfDeathType?: 'DECEASED_USUAL_RESIDENCE' | 'HEALTH_FACILITY'
+  placeOfDeathType?: 'OTHER' | 'HEALTH_FACILITY'
 ): Promise<CreateDeclarationResponse> {
   const declaration = await getDeclaration({
     partialDeclaration: dec,
